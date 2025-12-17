@@ -1,10 +1,3 @@
-// 主应用逻辑
-document.addEventListener('DOMContentLoaded', function() {
-    // 初始化应用
-    const app = new App();
-    app.init();
-});
-
 class App {
     constructor() {
         this.promptGenerator = new PromptGenerator(vocabularyManager);
@@ -306,13 +299,6 @@ class App {
         }
     }
 
-    saveApiKey() {
-        const apiKey = this.apiKeyInput.value.trim();
-        if (apiKey) {
-            apiClient.saveApiKey(apiKey);
-        }
-    }
-
     async handleGenerate() {
         // 防止重复提交
         if (this.isGenerating) {
@@ -338,6 +324,7 @@ class App {
         this.isGenerating = true;
         this.setGeneratingState(true);
         this.hideResult();
+        this.showProgress();
 
         try {
             // 生成提示词
@@ -486,3 +473,10 @@ class App {
         toast.show();
     }
 }
+
+// 主应用逻辑
+document.addEventListener('DOMContentLoaded', function() {
+    // 初始化应用
+    const app = new App();
+    app.init();
+});

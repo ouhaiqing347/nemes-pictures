@@ -62,11 +62,7 @@ class ApiClient {
         const requestData = {
             model: "nano-banana-pro",
             input: {
-                prompt: prompt,
-                image_input: options.image_input || [],
-                aspect_ratio: options.aspect_ratio || "3:4",
-                resolution: options.resolution || "1K",
-                output_format: options.output_format || "png"
+                prompt: prompt
             }
         };
 
@@ -75,8 +71,8 @@ class ApiClient {
             throw new Error('提示词不能为空');
         }
 
-        if (requestData.input.prompt.length > 10000) {
-            throw new Error('提示词过长，最多支持10000个字符');
+        if (requestData.input.prompt.length > 6000) {
+            throw new Error('提示词过长，最多支持6000个字符');
         }
 
         console.log('API请求数据:', JSON.stringify(requestData, null, 2));
@@ -94,15 +90,20 @@ class ApiClient {
             console.log('API响应状态:', response.status);
             console.log('API响应头:', response.headers);
 
-            const responseText = await response.text();
-            console.log('API响应原始数据:', responseText);
-
-            if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(this.getErrorMessage(response.status, errorData));
+            // 先尝试解析为JSON
+            let data;
+            try {
+                data = await response.json();
+                console.log('API响应数据:', JSON.stringify(data, null, 2));
+            } catch (e) {
+                const responseText = await response.text();
+                console.log('API响应原始数据:', responseText);
+                throw new Error('服务器返回了无效的JSON格式');
             }
 
-            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(this.getErrorMessage(response.status, data));
+            }
             return data.data.taskId;
         } catch (error) {
             console.error('创建任务失败:', error);
@@ -124,12 +125,18 @@ class ApiClient {
                 }
             });
 
-            if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(this.getErrorMessage(response.status, errorData));
+            let data;
+            try {
+                data = await response.json();
+            } catch (e) {
+                const responseText = await response.text();
+                console.error('响应数据:', responseText);
+                throw new Error('服务器返回了无效的JSON格式');
             }
 
-            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(this.getErrorMessage(response.status, data));
+            }
             return data.data;
         } catch (error) {
             console.error('查询任务状态失败:', error);

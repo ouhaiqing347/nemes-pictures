@@ -13,29 +13,21 @@ class PromptGenerator {
             throw new Error(`未找到主题"${theme}"的词汇数据`);
         }
 
-        // 构建更简洁的提示词，避免使用Markdown格式
-        const prompt = `儿童识字小报《${title}》，主题是${theme}，适合5-9岁儿童学习。
+        // 构建极简提示词
+        const vocabText = `${vocabulary.core} ${vocabulary.items} ${vocabulary.environment}`;
+        const prompt = `儿童识字学习海报：${title}
 
-画面要求：
-- 竖版A4尺寸，卡通插画风格
-- 顶部大标题：《${title}》，白色粗体字，彩色描边
-- 明亮温暖的色彩，清晰简洁的构图
-- 包含1个可爱的卡通人物正在${theme}场景中活动
+主题：${theme}
+风格：儿童卡通插画，竖版A4，色彩鲜艳
+标题：《${title}》，白色粗体字，彩色描边
+包含卡通人物和场景元素
 
-必须包含的物品（每个物品都要有拼音和汉字标签）：
-${vocabulary.core}
+必须包含的词汇标签：${vocabText}
 
-${vocabulary.items}
-
-${vocabulary.environment}
-
-重要要求：所有文字标签必须是白色字体！
-标签格式：每个物品旁边贴上彩色背景的小标签（可以是红色、蓝色、黄色、绿色等），标签上的文字必须是白色粗体，上面一行拼音，下面一行汉字。白色文字在彩色背景上要清晰可见，形成强烈对比。
-
-风格：儿童绘本风格，高饱和度色彩，线条清晰，8K分辨率。重点确保所有文字都是白色！`;
+要求：每个物品有白色文字标签，彩色背景，上面拼音下面汉字。8K分辨率。`;
 
         // 检查提示词长度
-        if (prompt.length > 9000) {
+        if (prompt.length > 6000) {
             throw new Error('生成的提示词过长，请简化内容');
         }
 

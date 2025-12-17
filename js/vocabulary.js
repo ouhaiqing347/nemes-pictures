@@ -77,7 +77,7 @@ class VocabularyManager {
                     {"pinyin": "shàng chē píng tái", "chinese": "上车平台"},
                     {"pinyin": "chū rù kǒu", "chinese": "出入口"},
                     {"pinyin": "xíng rén tiān qiáo", "chinese": "人行天桥"},
-                    {"pinyin": "luì dào", "chinese": "站台"}
+                    {"pinyin": "zhàn dào", "chinese": "站台"}
                 ]
             },
             "游乐场": {
@@ -111,7 +111,7 @@ class VocabularyManager {
                     {"pinyin": "tú shū guǎn", "chinese": "图书馆"},
                     {"pinyin": "tú shū guǎn yuán", "chinese": "图书馆员"},
                     {"pinyin": "jiè yuán tái", "chinese": "借阅台"},
-                    {"pinyin": "cì shū jī", "chinese": "次书机"},
+                    {"pinyin": "tū shū jī", "chinese": "图书机"},
                     {"pinyin": "dú zhě", "chinese": "读者"}
                 ],
                 "items": [
@@ -275,7 +275,7 @@ class VocabularyManager {
                     {"pinyin": "shū zi", "chinese": "梳子"},
                     {"pinyin": "fà diàn", "chinese": "发电器"},
                     {"pinyin": "xǐ fà shuǐ", "chinese": "洗发水"},
-                    {"pinyin": "hǎo sī", "chinese": "好丝"},
+                    {"pinyin": "hù fà sù", "chinese": "护发素"},
                     {"pinyin": "rǎn fà jì", "chinese": "染发剂"},
                     {"pinyin": "chuǐ xíng", "chinese": "吹风机"},
                     {"pinyin": "jìng zi", "chinese": "镜子"}
@@ -330,7 +330,7 @@ class VocabularyManager {
                     {"pinyin": "tián pǐn", "chinese": "甜饼"},
                     {"pinyin": "sān míng zhì", "chinese": "三明治"},
                     {"pinyin": "bǐng gān", "chinese": "饼干"},
-                    {"pinyin": "máng guǒ", "chinese": "芒果"}
+                    {"pinyin": "máng guǒ bīng", "chinese": "芒果饼"}
                 ],
                 "environment": [
                     {"pinyin": "chú fáng", "chinese": "厨房"},
